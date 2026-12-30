@@ -1,27 +1,99 @@
-# MedCare
+<p align="center">
+  <img src="docs/banner.svg" alt="MedCare — Your Health, Simplified, by Paul Osamo" width="100%" />
+</p>
+
+<p align="center">
+  <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white">
+  <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white">
+  <img alt="Firebase Auth" src="https://img.shields.io/badge/Firebase-Authentication-FFCA28?logo=firebase&logoColor=black">
+  <img alt="Min SDK" src="https://img.shields.io/badge/minSdk-24-7c5cff">
+  <img alt="Target SDK" src="https://img.shields.io/badge/targetSdk-36-7c5cff">
+</p>
+
+<p align="center">
+  <strong>Your Health, Simplified.</strong><br />
+  An Android healthcare companion for onboarding, Firebase sign-in, and a home dashboard — with more Compose screens already in the repo.
+</p>
 
 MedCare is an Android healthcare companion built with Kotlin and Jetpack Compose. The app currently covers onboarding, Firebase email-and-password authentication, and a home dashboard, with additional Compose screens in the repository for appointments, health records, medications, a doctor directory, and billing.
 
 This project is a client-side Android application. Most clinical and operational screens render sample data in the UI layer. Firebase Authentication is the live backend integration.
 
-<p>
-  <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white">
-  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white">
-  <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white">
-  <img alt="Firebase Auth" src="https://img.shields.io/badge/Firebase-Authentication-FFCA28?logo=firebase&logoColor=black">
-  <img alt="Min SDK" src="https://img.shields.io/badge/minSdk-24-green">
-  <img alt="Target SDK" src="https://img.shields.io/badge/targetSdk-36-green">
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/showcase.png" alt="MedCare onboarding and sign-in screens in phone frames" width="100%" />
 </p>
+
+These captures come from a local debug build of the current launch flow.
+
+| Onboarding | Sign in |
+| --- | --- |
+| ![MedCare onboarding screen](docs/screenshots/onboarding.png) | ![MedCare login screen](docs/screenshots/login.png) |
+
+The home dashboard is part of the launch flow. Additional feature screens exist in source and can be captured after they are registered on the active navigation graph.
 
 ## Features
 
-### Available in the current launch flow
+### In the current launch flow
 
-- **Onboarding carousel** with four pages: appointments, medical records, medication reminders, and specialist chat.
-- **Email and password sign-in** against Firebase Authentication.
-- **Account registration** with Firebase Authentication. The sign-up form also collects full name and phone number in the UI.
-- **Home dashboard** with a greeting, a sample upcoming appointment, quick-action tiles, sample vitals, and health-tip cards.
-- **Material 3 UI** with edge-to-edge layout, light/dark color schemes, and dynamic color on Android 12+.
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <strong>Onboarding</strong><br />
+      Four-page carousel: appointments, medical records, medication reminders, and specialist chat.
+    </td>
+    <td align="center" width="25%">
+      <strong>Sign in</strong><br />
+      Email and password against Firebase Authentication.
+    </td>
+    <td align="center" width="25%">
+      <strong>Register</strong><br />
+      Firebase account creation. The form also collects full name and phone number in the UI.
+    </td>
+    <td align="center" width="25%">
+      <strong>Home dashboard</strong><br />
+      Greeting, sample upcoming appointment, quick actions, sample vitals, and health tips.
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Material 3</strong><br />
+      Edge-to-edge layout, light/dark color schemes, and dynamic color on Android 12+.
+    </td>
+    <td align="center">
+      <strong>Appointments UI</strong><br />
+      Upcoming/past lists, filters, and a booking sheet. Present in source.
+    </td>
+    <td align="center">
+      <strong>Health profile</strong><br />
+      Sample personal info, lab reports, vaccines, and visits. Present in source.
+    </td>
+    <td align="center">
+      <strong>Medications</strong><br />
+      Sample reminders, mark-as-taken, refill card, and add-medication sheet.
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Doctor directory</strong><br />
+      Searchable sample doctor list, rating, and booking sheet.
+    </td>
+    <td align="center">
+      <strong>Patient record</strong><br />
+      Sample visit history, lab results, and allergies.
+    </td>
+    <td align="center">
+      <strong>Hospital billing</strong><br />
+      Sample patients, doctors, appointments, and simulated M-Pesa checkout.
+    </td>
+    <td align="center">
+      <strong>Google Sign-In</strong><br />
+      UI action and Play Services Auth dependency. Handler currently shows “coming soon”.
+    </td>
+  </tr>
+</table>
 
 ### Screens implemented in source
 
@@ -43,6 +115,10 @@ Google Sign-In is present as a UI action and a Play Services Auth dependency. Th
 
 ## Tech stack
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,firebase,gradle,git" alt="Kotlin, Android Studio, Firebase, Gradle, Git" />
+</p>
+
 | Layer | Choice |
 | --- | --- |
 | Language | Kotlin 2.0.21 |
@@ -59,6 +135,26 @@ Google Sign-In is present as a UI action and a Play Services Auth dependency. Th
 ## Architecture
 
 MedCare is a single-module Android app (`:app`). UI is written as Compose screens grouped by feature package. There is no separate data, domain, or repository layer yet: screens keep local Compose state and, where needed, in-memory sample lists.
+
+```mermaid
+flowchart TD
+  MainActivity["MainActivity"] --> Theme["MedCareTheme"]
+  Theme --> Nav["MediCareNavGraph splash_screen"]
+  Nav --> Onboarding["onboarding"]
+  Onboarding --> Login["login"]
+  Login --> Firebase["FirebaseAuth email / password"]
+  Firebase --> Home["home"]
+  Home -.-> Unwired["Home actions emit routes not yet on this graph"]
+  Unwired -.-> Appointment["appointment"]
+  Unwired -.-> Profile["health_profile"]
+  Unwired -.-> Medicine["medicine"]
+  Unwired -.-> Other["records / payment / profile / setting / emergency"]
+
+  AltGraph["Alternate NavHost in Navigation package"] --> Auth2["auth"]
+  AltGraph --> Home2["home"]
+  AltGraph --> Health2["health_profile"]
+  AltGraph --> Appt2["appointment"]
+```
 
 ```
 MedCare/
@@ -80,6 +176,10 @@ MedCare/
 │       │   ├── Navigation /           # Alternate NavHost (not launched by MainActivity)
 │       │   └── ui/theme/              # Material 3 theme
 │       └── res/
+├── docs/
+│   ├── banner.svg
+│   ├── social-preview.png
+│   └── screenshots/
 ├── gradle/libs.versions.toml
 └── README.md
 ```
@@ -96,22 +196,10 @@ A second `MediCareNavGraph` in the `Navigation` package registers `auth`, `home`
 
 Authentication talks directly to `FirebaseAuth.getInstance()`. Successful login or registration navigates to `home` and clears the auth back stack.
 
-## Screenshots
-
-> **Placeholder — screenshots not captured**
->
-> Real device or emulator screenshots are not included yet. Add PNG files under `docs/screenshots/` after running MedCare locally, then replace this notice with the images.
->
-> No mockups, generated images, or stand-in artwork are included here.
-
-Suggested captures once the app is running:
-
-1. Onboarding
-2. Login / Sign up
-3. Home dashboard
-4. Any additional screen after it is wired into the active navigation graph
-
 ## Getting started
+
+<details>
+<summary><strong>Prerequisites, Firebase setup, build, and tests</strong></summary>
 
 ### Prerequisites
 
@@ -199,6 +287,8 @@ Release builds currently leave minification disabled:
 
 The repository currently includes the default example unit and instrumented tests.
 
+</details>
+
 ## Configuration and secrets
 
 | Name | Location | Committed |
@@ -213,22 +303,22 @@ The repository currently includes the default example unit and instrumented test
 
 ## Roadmap
 
-- Register the remaining feature screens on the `MainActivity` navigation graph.
-- Persist appointments, medications, and profile data instead of sample in-memory lists.
-- Complete Google Sign-In with Firebase Auth.
-- Implement forgot-password, profile editing, and the remaining home actions (records, emergency, settings).
-- Connect billing to a real payment flow; the current M-Pesa path is simulated in the UI.
-- Add a data layer so screens are not bound directly to sample lists.
-- Capture and publish emulator screenshots under `docs/screenshots/`.
-
-## Author
-
-**Paul Nyariki (Paul Osamo)**  
-Android and web developer, Kenya
-
-- Portfolio: [https://paulosamo.github.io](https://paulosamo.github.io)
-- GitHub: [https://github.com/paulosamo](https://github.com/paulosamo)
+- [ ] Register the remaining feature screens on the `MainActivity` navigation graph.
+- [ ] Persist appointments, medications, and profile data instead of sample in-memory lists.
+- [ ] Complete Google Sign-In with Firebase Auth.
+- [ ] Implement forgot-password, profile editing, and the remaining home actions (records, emergency, settings).
+- [ ] Connect billing to a real payment flow; the current M-Pesa path is simulated in the UI.
+- [ ] Add a data layer so screens are not bound directly to sample lists.
+- [ ] Capture the home dashboard and remaining feature screens under `docs/screenshots/`.
 
 ## License
 
 No license file is included in this repository yet. All rights reserved by the author unless a license is added later.
+
+---
+
+<p align="center">
+  Built by <a href="https://paulosamo.vercel.app"><strong>Paul Osamo</strong></a><br />
+  Paul Nyariki · Android and web developer · Kenya<br />
+  <a href="https://github.com/paulosamo">GitHub</a>
+</p>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">MedCare</title>
+  <desc id="desc">MedCare Android healthcare companion by Paul Osamo. Your Health, Simplified.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07060c"/>
+      <stop offset="0.45" stop-color="#141225"/>
+      <stop offset="1" stop-color="#1b1038"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2d95"/>
+      <stop offset="0.5" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff2d95"/>
+      <stop offset="0.28" stop-color="#ffd166"/>
+      <stop offset="0.55" stop-color="#00e5ff"/>
+      <stop offset="0.78" stop-color="#00f5a0"/>
+      <stop offset="1" stop-color="#7c5cff"/>
+    </linearGradient>
+    <linearGradient id="phoneBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1830"/>
+      <stop offset="1" stop-color="#0e0c18"/>
+    </linearGradient>
+    <linearGradient id="phoneScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22183a"/>
+      <stop offset="1" stop-color="#121020"/>
+    </linearGradient>
+    <radialGradient id="orbM" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff2d95" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff2d95" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbC" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbV" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" rx="0" fill="url(#bg)"/>
+  <circle cx="90" cy="40" r="90" fill="url(#orbM)"/>
+  <circle cx="1120" cy="36" r="80" fill="url(#orbG)"/>
+  <circle cx="1040" cy="270" r="95" fill="url(#orbV)"/>
+  <circle cx="210" cy="270" r="70" fill="url(#orbC)"/>
+
+  <g opacity="0.35" stroke="#7c5cff" stroke-width="1" fill="none">
+    <path d="M0 210 C 180 160, 320 250, 520 190 S 860 140, 1200 200"/>
+    <path d="M0 240 C 220 200, 380 270, 600 220 S 920 180, 1200 230"/>
+  </g>
+  <g fill="#f6f3ff" opacity="0.55">
+    <circle cx="48" cy="78" r="1.4"/>
+    <circle cx="160" cy="36" r="1.1"/>
+    <circle cx="310" cy="58" r="1.3"/>
+    <circle cx="470" cy="28" r="1"/>
+    <circle cx="640" cy="48" r="1.2"/>
+    <circle cx="760" cy="22" r="1"/>
+    <circle cx="980" cy="64" r="1.3"/>
+    <circle cx="1148" cy="118" r="1.1"/>
+    <circle cx="86" cy="250" r="1.2"/>
+    <circle cx="390" cy="268" r="1"/>
+    <circle cx="700" cy="276" r="1.3"/>
+  </g>
+
+  <!-- PO mark -->
+  <g transform="translate(48,46)">
+    <rect width="52" height="52" rx="14" fill="#07060c"/>
+    <rect x="3" y="3" width="46" height="46" rx="12" fill="url(#brand)"/>
+    <text x="26" y="34" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#111111">PO</text>
+  </g>
+
+  <text x="116" y="78" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.4" fill="#b7b0d0">ANDROID HEALTHCARE COMPANION</text>
+  <text x="48" y="158" font-family="Georgia, Times New Roman, Times, serif" font-size="72" font-weight="700" fill="#f6f3ff">MedCare</text>
+  <rect x="50" y="172" width="168" height="4" rx="2" fill="url(#titleGrad)"/>
+  <text x="48" y="214" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#f6f3ff">Your Health, Simplified</text>
+  <text x="48" y="248" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#b7b0d0">Kotlin  ·  Jetpack Compose  ·  Firebase Authentication</text>
+  <text x="48" y="278" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffd166">by Paul Osamo</text>
+
+  <!-- Phone + medical cross illustration -->
+  <g transform="translate(860,28)">
+    <ellipse cx="128" cy="248" rx="92" ry="12" fill="#000000" opacity="0.35" filter="url(#soft)"/>
+    <rect x="46" y="8" width="164" height="268" rx="28" fill="url(#phoneBody)" stroke="#7c5cff" stroke-width="2"/>
+    <rect x="58" y="28" width="140" height="228" rx="16" fill="url(#phoneScreen)"/>
+    <rect x="108" y="16" width="40" height="6" rx="3" fill="#2a2444"/>
+    <circle cx="128" cy="246" r="6" fill="#2a2444"/>
+
+    <!-- abstract medical cross, not app UI -->
+    <g transform="translate(128,128)">
+      <circle r="52" fill="#7c5cff" opacity="0.18"/>
+      <circle r="40" fill="#141225" stroke="#00e5ff" stroke-width="1.5" opacity="0.95"/>
+      <rect x="-8" y="-26" width="16" height="52" rx="4" fill="#00f5a0"/>
+      <rect x="-26" y="-8" width="52" height="16" rx="4" fill="#00f5a0"/>
+    </g>
+
+    <!-- pulse line -->
+    <path d="M74 196 H96 L104 180 L114 210 L124 188 L132 196 H182" fill="none" stroke="#ff2d95" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- small floating cross badge -->
+    <g transform="translate(196,42)">
+      <circle r="22" fill="#07060c" stroke="url(#brand)" stroke-width="2"/>
+      <rect x="-3.5" y="-11" width="7" height="22" rx="2" fill="#ffd166"/>
+      <rect x="-11" y="-3.5" width="22" height="7" rx="2" fill="#ffd166"/>
+    </g>
+  </g>
+</svg>
