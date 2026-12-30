@@ -1,15 +1,86 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Gradle
+.gradle/
+**/build/
+build/
+
+# Local SDK path and machine-specific config
 local.properties
+**/local.properties
+
+# Firebase / Google services (never commit real keys)
+google-services.json
+**/google-services.json
+GoogleService-Info.plist
+
+# Android Studio / IntelliJ
+*.iml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+.idea/deviceManager.xml
+.idea/migrations.xml
+.idea/misc.xml
+.idea/.name
+.idea/compiler.xml
+.idea/jarRepositories.xml
+.idea/androidTestResultsUserPreferences.xml
+.idea/appInsightsSettings.xml
+.idea/runConfigurations.xml
+
+# Kotlin
+.kotlin/
+
+# Captures, native build, and NDK
+/captures
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Built artifacts
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Signing keys and keystores
+*.jks
+*.keystore
+*.keystore.properties
+keystore.properties
+key.properties
+signing.properties
+*.pem
+*.p12
+*.pfx
+
+# Secrets and environment files
+.env
+.env.*
+secrets.properties
+secret.properties
+apikey.properties
+api-keys.properties
+
+# Log files
+*.log
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/readme.md
+
+# Lint
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
