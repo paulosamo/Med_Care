@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "YOUR_FIREBASE_MOBILESDK_APP_ID",
         "android_client_info": {
-          "package_name": "com.example.medcare"
+          "package_name": "com.paulosa.medcare"
         }
       },
       "oauth_client": [

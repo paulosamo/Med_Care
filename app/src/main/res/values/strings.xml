@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">MedCare</string>
+    <!-- Used when google-services.json has not generated default_web_client_id. -->
+    <string name="google_web_client_id" translatable="false">YOUR_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+    <string name="medication_channel_name">Medication reminders</string>
+    <string name="medication_channel_description">Reminders to take scheduled medicines</string>
 </resources>

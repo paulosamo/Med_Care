@@ -84,3 +84,6 @@ lint/intermediates/
 lint/generated/
 lint/outputs/
 lint/tmp/
+
+# Android Studio project files
+.idea/
