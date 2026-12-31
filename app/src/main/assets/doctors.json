@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dr-sarah-chen",
+    "name": "Dr. Sarah Chen",
+    "specialty": "Cardiologist",
+    "experience": "12 yrs",
+    "rating": 4.8,
+    "reviews": 245,
+    "hospital": "Kenyatta National Hospital",
+    "availability": "Tomorrow",
+    "bio": "Heart specialist focused on preventive cardiology and hypertension care."
+  },
+  {
+    "id": "dr-james-mwangi",
+    "name": "Dr. James Mwangi",
+    "specialty": "General Physician",
+    "experience": "8 yrs",
+    "rating": 4.6,
+    "reviews": 189,
+    "hospital": "Nairobi Hospital",
+    "availability": "Today",
+    "bio": "General care for adults, routine checkups, and follow-up visits."
+  },
+  {
+    "id": "dr-aisha-khan",
+    "name": "Dr. Aisha Khan",
+    "specialty": "Pediatrician",
+    "experience": "10 yrs",
+    "rating": 4.9,
+    "reviews": 312,
+    "hospital": "Kenyatta National Hospital",
+    "availability": "Friday",
+    "bio": "Child health, immunizations, and family counseling."
+  },
+  {
+    "id": "dr-innocent-mose",
+    "name": "Dr. Innocent Mose",
+    "specialty": "Wound Specialist",
+    "experience": "9 yrs",
+    "rating": 4.7,
+    "reviews": 156,
+    "hospital": "The Nairobi Hospital",
+    "availability": "Tomorrow",
+    "bio": "Wound care, post-surgical review, and infection follow-up."
+  },
+  {
+    "id": "dr-grace-wanjiku",
+    "name": "Dr. Grace Wanjiku",
+    "specialty": "Gynecologist",
+    "experience": "11 yrs",
+    "rating": 4.8,
+    "reviews": 201,
+    "hospital": "Aga Khan University Hospital",
+    "availability": "Monday",
+    "bio": "Women's health, prenatal visits, and reproductive care."
+  },
+  {
+    "id": "dr-peter-otieno",
+    "name": "Dr. Peter Otieno",
+    "specialty": "Orthopedic Surgeon",
+    "experience": "14 yrs",
+    "rating": 4.5,
+    "reviews": 178,
+    "hospital": "Mater Hospital",
+    "availability": "Wednesday",
+    "bio": "Bone, joint, and sports injury assessment."
+  }
+]

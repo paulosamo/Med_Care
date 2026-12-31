@@ -7,18 +7,19 @@
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white">
   <img alt="Firebase Auth" src="https://img.shields.io/badge/Firebase-Authentication-FFCA28?logo=firebase&logoColor=black">
+  <img alt="Cloud Firestore" src="https://img.shields.io/badge/Firebase-Cloud%20Firestore-FFCA28?logo=firebase&logoColor=black">
   <img alt="Min SDK" src="https://img.shields.io/badge/minSdk-24-7c5cff">
   <img alt="Target SDK" src="https://img.shields.io/badge/targetSdk-36-7c5cff">
 </p>
 
 <p align="center">
   <strong>Your Health, Simplified.</strong><br />
-  An Android healthcare companion for onboarding, Firebase sign-in, and a home dashboard — with more Compose screens already in the repo.
+  An Android healthcare companion for onboarding, Firebase sign-in, appointments, records, medication reminders, and a home dashboard.
 </p>
 
-MedCare is an Android healthcare companion built with Kotlin and Jetpack Compose. The app currently covers onboarding, Firebase email-and-password authentication, and a home dashboard, with additional Compose screens in the repository for appointments, health records, medications, a doctor directory, and billing.
+MedCare is an Android healthcare companion built with Kotlin and Jetpack Compose. The app covers onboarding, Firebase email and Google sign-in, a home dashboard, appointments, an editable health profile, medical records, a doctor directory, medication reminders with local notifications, and demo billing.
 
-This project is a client-side Android application. Most clinical and operational screens render sample data in the UI layer. Firebase Authentication is the live backend integration.
+This project is a client-side Android application. Patient data is stored in Cloud Firestore under each signed-in user. Firebase Authentication is the live sign-in backend. Billing is a demonstration and never charges money.
 
 ## Screenshots
 
@@ -26,13 +27,13 @@ This project is a client-side Android application. Most clinical and operational
   <img src="docs/screenshots/showcase.png" alt="MedCare onboarding and sign-in screens in phone frames" width="100%" />
 </p>
 
-These captures come from a local debug build of the current launch flow.
+These captures come from a local debug build of the earlier launch flow. The rebuilt app keeps onboarding and sign-in, then opens the full navigation graph.
 
 | Onboarding | Sign in |
 | --- | --- |
 | ![MedCare onboarding screen](docs/screenshots/onboarding.png) | ![MedCare login screen](docs/screenshots/login.png) |
 
-The home dashboard is part of the launch flow. Additional feature screens exist in source and can be captured after they are registered on the active navigation graph.
+After sign-in, the home dashboard and the other feature screens are registered on the active navigation graph, with back navigation and a bottom bar for Home, Visits, Doctors, Meds, and Profile.
 
 ## Features
 
@@ -42,76 +43,78 @@ The home dashboard is part of the launch flow. Additional feature screens exist 
   <tr>
     <td align="center" width="25%">
       <strong>Onboarding</strong><br />
-      Four-page carousel: appointments, medical records, medication reminders, and specialist chat.
+      Introduction carousel for appointments, medical records, and medication reminders.
     </td>
     <td align="center" width="25%">
       <strong>Sign in</strong><br />
-      Email and password against Firebase Authentication.
+      Email and password against Firebase Authentication, with a persistent session and password reset.
     </td>
     <td align="center" width="25%">
       <strong>Register</strong><br />
-      Firebase account creation. The form also collects full name and phone number in the UI.
+      Firebase account creation. The form also collects full name and phone number.
     </td>
     <td align="center" width="25%">
       <strong>Home dashboard</strong><br />
-      Greeting, sample upcoming appointment, quick actions, sample vitals, and health tips.
+      Greeting, next upcoming appointment, quick actions, and shortcuts to records, billing, and emergency.
     </td>
   </tr>
   <tr>
     <td align="center">
       <strong>Material 3</strong><br />
-      Edge-to-edge layout, light/dark color schemes, and dynamic color on Android 12+.
+      Edge-to-edge layout and light/dark color schemes.
     </td>
     <td align="center">
-      <strong>Appointments UI</strong><br />
-      Upcoming/past lists, filters, and a booking sheet. Present in source.
+      <strong>Appointments</strong><br />
+      Book a doctor, date, and time. View upcoming and past visits, and cancel an upcoming visit.
     </td>
     <td align="center">
       <strong>Health profile</strong><br />
-      Sample personal info, lab reports, vaccines, and visits. Present in source.
+      Editable personal info stored in Cloud Firestore for the signed-in user.
     </td>
     <td align="center">
       <strong>Medications</strong><br />
-      Sample reminders, mark-as-taken, refill card, and add-medication sheet.
+      Saved medicines, mark-as-taken, and local reminder notifications, including after reboot.
     </td>
   </tr>
   <tr>
     <td align="center">
       <strong>Doctor directory</strong><br />
-      Searchable sample doctor list, rating, and booking sheet.
+      Searchable doctor list from Firestore, with a bundled JSON fallback, then booking.
     </td>
     <td align="center">
-      <strong>Patient record</strong><br />
-      Sample visit history, lab results, and allergies.
+      <strong>Medical records</strong><br />
+      Add and delete visit, lab, and vaccine records for the signed-in user.
     </td>
     <td align="center">
-      <strong>Hospital billing</strong><br />
-      Sample patients, doctors, appointments, and simulated M-Pesa checkout.
+      <strong>Demo billing</strong><br />
+      Sample charges only. Recording a demo payment never charges money.
     </td>
     <td align="center">
       <strong>Google Sign-In</strong><br />
-      UI action and Play Services Auth dependency. Handler currently shows “coming soon”.
+      Credential Manager sign-in with Firebase Auth, using the Web client ID from Firebase.
     </td>
   </tr>
 </table>
 
-### Screens implemented in source
+### Screens on the active navigation graph
 
-These Compose screens exist in the codebase. Several are not yet registered on the navigation graph that `MainActivity` launches, so they are currently reachable from previews or from a secondary graph rather than from the home dashboard.
+These Compose screens are registered on the graph that `MainActivity` launches.
 
-| Screen | Package | What the UI currently does |
+| Screen | Package | What the UI does |
 | --- | --- | --- |
-| Onboarding | `splash_screen` | Four-page introduction, then navigates to login |
-| Login / Sign up | `login_signup` | Firebase email/password auth; Google button is a placeholder |
-| Home | `Home_Screen` | Dashboard with sample appointment, stats, and tips |
-| Appointments | `Appointment_Screen` | Upcoming/past lists, filters, and a booking sheet |
-| Health profile | `HealthProfile` | Sample personal info, lab reports, vaccines, and visits |
-| Medications | `Medication_Reminders` | Sample reminders, mark-as-taken, refill card, add-medication sheet |
-| Doctor directory | `HospitalDirectory` | Searchable sample doctor list, rating, and booking sheet |
-| Patient record | `Profile` | Sample visit history, lab results, and allergies |
-| Hospital billing | `Billing` | Sample patients, doctors, appointments, and simulated M-Pesa checkout |
+| Onboarding | `ui.screens` | Introduction pages, then navigates to login |
+| Login / Sign up | `ui.screens` | Firebase email/password auth, password reset, and Google sign-in |
+| Home | `ui.screens` | Dashboard with the next appointment and quick actions |
+| Appointments | `ui.screens` | Upcoming and past visits, booking, and cancel |
+| Health profile | `ui.screens` | View and edit the signed-in user's profile |
+| Medications | `ui.screens` | Saved medicines and local reminder times |
+| Doctor directory | `ui.screens` | Search doctors and start a booking |
+| Medical records | `ui.screens` | Add and delete the user's records |
+| Demo billing | `ui.screens` | Sample bills marked as a demo; no real payment |
+| Profile | `ui.screens` | Account links and logout |
+| Emergency | `ui.screens` | Dial emergency numbers |
 
-Google Sign-In is present as a UI action and a Play Services Auth dependency. The current handler shows a “coming soon” message and continues to the home screen.
+Google Sign-In uses Android Credential Manager and Firebase Auth. It needs Google enabled in Firebase and a `google-services.json` that includes the Web client ID.
 
 ## Tech stack
 
@@ -124,36 +127,38 @@ Google Sign-In is present as a UI action and a Play Services Auth dependency. Th
 | Language | Kotlin 2.0.21 |
 | UI | Jetpack Compose, Material 3, Material Icons Extended |
 | Navigation | Navigation Compose |
-| Auth | Firebase Authentication (`firebase-auth-ktx`, Firebase BoM 33.1.2) |
-| Google services | Google Services Gradle plugin 4.4.2; Play Services Auth 21.2.0 |
+| Architecture | MVVM with repositories and StateFlow |
+| Auth | Firebase Authentication and Credential Manager |
+| Data | Cloud Firestore, with bundled `doctors.json` fallback |
+| Google services | Google Services Gradle plugin 4.4.2, applied when `google-services.json` is present |
 | Android Gradle Plugin | 8.13.2 |
 | Gradle | 8.13 |
-| JDK | 11 bytecode target; Android Studio / JDK 17+ recommended |
+| JDK | 17 bytecode target; Android Studio / JDK 17+ recommended |
 | Min / target / compile SDK | 24 / 36 / 36 |
-| Application ID | `com.example.medcare` |
+| Application ID | `com.paulosa.medcare` |
 
 ## Architecture
 
-MedCare is a single-module Android app (`:app`). UI is written as Compose screens grouped by feature package. There is no separate data, domain, or repository layer yet: screens keep local Compose state and, where needed, in-memory sample lists.
+MedCare is a single-module Android app (`:app`). Compose screens observe ViewModels. ViewModels call repository interfaces. Firebase implementations talk to Auth and Firestore. Medication reminders are scheduled locally and restored after reboot.
 
 ```mermaid
 flowchart TD
   MainActivity["MainActivity"] --> Theme["MedCareTheme"]
-  Theme --> Nav["MediCareNavGraph splash_screen"]
+  Theme --> Nav["MedCareApp navigation graph"]
   Nav --> Onboarding["onboarding"]
   Onboarding --> Login["login"]
-  Login --> Firebase["FirebaseAuth email / password"]
+  Login --> Firebase["Firebase Auth email / password / Google"]
   Firebase --> Home["home"]
-  Home -.-> Unwired["Home actions emit routes not yet on this graph"]
-  Unwired -.-> Appointment["appointment"]
-  Unwired -.-> Profile["health_profile"]
-  Unwired -.-> Medicine["medicine"]
-  Unwired -.-> Other["records / payment / profile / setting / emergency"]
-
-  AltGraph["Alternate NavHost in Navigation package"] --> Auth2["auth"]
-  AltGraph --> Home2["home"]
-  AltGraph --> Health2["health_profile"]
-  AltGraph --> Appt2["appointment"]
+  Home --> Appointments["appointments"]
+  Home --> Doctors["doctors"]
+  Home --> Meds["medications"]
+  Home --> Profile["profile"]
+  Home --> Records["records"]
+  Home --> Billing["demo billing"]
+  Home --> Emergency["emergency"]
+  Appointments --> Firestore["Cloud Firestore users/{uid}"]
+  Profile --> Firestore
+  Meds --> Alarms["local medication alarms"]
 ```
 
 ```
@@ -162,24 +167,19 @@ MedCare/
 │   ├── google-services.json.example   # Firebase template (real file is local-only)
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       ├── java/com/example/medcare/
-│       │   ├── MainActivity.kt        # Compose entry point
-│       │   ├── Splash_Screen/         # Onboarding + active NavHost
-│       │   ├── LogIn_SignIn/          # Firebase auth UI
-│       │   ├── Home_Screen/           # Dashboard
-│       │   ├── Appointment_Screen/
-│       │   ├── HealthProfile/
-│       │   ├── Medication_Reminders/
-│       │   ├── HospitalDirectory/
-│       │   ├── Profile/               # Patient EMR-style record
-│       │   ├── Billing/               # Hospital overview and billing UI
-│       │   ├── Navigation /           # Alternate NavHost (not launched by MainActivity)
-│       │   └── ui/theme/              # Material 3 theme
+│       ├── assets/doctors.json
+│       ├── java/com/paulosa/medcare/
+│       │   ├── MainActivity.kt
+│       │   ├── ui/                    # Compose screens, navigation, ViewModels
+│       │   ├── data/                  # repositories, Firebase, local stores
+│       │   ├── notifications/         # medication alarms and boot receiver
+│       │   └── auth/                  # Credential Manager Google sign-in
 │       └── res/
 ├── docs/
 │   ├── banner.svg
 │   ├── social-preview.png
 │   └── screenshots/
+├── firestore.rules
 ├── gradle/libs.versions.toml
 └── README.md
 ```
@@ -188,13 +188,18 @@ Runtime navigation launched by `MainActivity`:
 
 ```
 onboarding  →  login  →  home
+                         ├── visits / book appointment
+                         ├── doctors
+                         ├── medications
+                         ├── profile / health profile
+                         ├── records
+                         ├── demo billing
+                         └── emergency
 ```
 
-`MainActivity` hosts `MediCareNavGraph` from the `splash_screen` package. That graph registers `onboarding`, `login`, and `home`. Home action buttons already emit routes such as `appointment`, `health_profile`, `medicine`, `records`, `payment`, `profile`, `setting`, and `emergency`. Those destinations still need to be added to the active graph.
+`MainActivity` hosts one `MedCareApp` graph. Signed-out users see onboarding or login. Signed-in users land on home, with bottom navigation for Home, Visits, Doctors, Meds, and Profile.
 
-A second `MediCareNavGraph` in the `Navigation` package registers `auth`, `home`, `health_profile`, and `appointment`. `MainActivity` does not use that graph.
-
-Authentication talks directly to `FirebaseAuth.getInstance()`. Successful login or registration navigates to `home` and clears the auth back stack.
+Authentication uses Firebase Auth. A successful login, registration, or Google sign-in keeps the session and opens home. Logout returns to login.
 
 ## Getting started
 
@@ -204,9 +209,9 @@ Authentication talks directly to `FirebaseAuth.getInstance()`. Successful login 
 ### Prerequisites
 
 - Android Studio Ladybug or newer, or a command-line Android SDK
-- JDK 17 or newer (the project compiles to Java 11 bytecode)
+- JDK 17 or newer
 - Android SDK Platform 36 and matching build tools
-- A Firebase project with an Android app registered for package `com.example.medcare`
+- A Firebase project with an Android app registered for package `com.paulosa.medcare`
 
 ### 1. Clone the repository
 
@@ -231,14 +236,24 @@ sdk.dir=/path/to/Android/sdk
 
 ### 3. Add Firebase configuration
 
-The Google Services plugin requires `app/google-services.json`. That file contains Firebase project identifiers and API keys, so it is **not** committed.
+`./gradlew assembleDebug` succeeds without `google-services.json`. Until that file is added, the app opens and explains that Firebase setup is required. Sign-in and Firestore need the real file.
+
+The Google Services plugin runs when `app/google-services.json` is present. That file contains Firebase project identifiers and API keys, so it is **not** committed.
 
 1. Open the [Firebase console](https://console.firebase.google.com/).
 2. Create or select a project.
-3. Add an Android app with package name `com.example.medcare`.
+3. Add an Android app with package name `com.paulosa.medcare`. The earlier app id was `com.example.medcare`, so register the new id even if the Firebase project already exists.
 4. Enable **Authentication → Sign-in method → Email/Password**.
-5. Download `google-services.json`.
-6. Place it at `app/google-services.json`.
+5. Enable **Authentication → Sign-in method → Google**, and set a support email.
+6. Add the debug SHA-1 for the machine that builds the app:
+   ```bash
+   keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+   ```
+   In Firebase: Project settings → Your apps → `com.paulosa.medcare` → Add fingerprint. Download `google-services.json` again so it includes the OAuth client.
+7. Create a **Cloud Firestore** database.
+8. Publish the rules from [`firestore.rules`](firestore.rules). A signed-in user can read and write only `users/{theirUid}` and its subcollections. The `doctors` collection is readable by signed-in users and is not writable from the app.
+9. Download `google-services.json` and place it at `app/google-services.json`.
+10. Optional: add documents to the `doctors` collection. If that collection is empty or unreachable, the app uses `app/src/main/assets/doctors.json`.
 
 You can also start from the committed template:
 
@@ -257,7 +272,7 @@ Then replace every placeholder with values from your Firebase project. The file 
 
 Do not commit `app/google-services.json`, API keys, OAuth client IDs, keystores, or `local.properties`.
 
-If a previous revision of this repository included a real `google-services.json`, restrict or rotate that Firebase Android API key in the Google Cloud / Firebase console and confirm Email/Password remains the intended sign-in method.
+If a previous revision of this repository included a real `google-services.json`, restrict or rotate that Firebase Android API key in the Google Cloud / Firebase console.
 
 ### 4. Build and run
 
@@ -272,6 +287,8 @@ From the command line:
 
 The debug APK is written to `app/build/outputs/apk/debug/`.
 
+On Android 13 and newer, allow notifications when MedCare asks, otherwise medication reminders cannot appear.
+
 Release builds currently leave minification disabled:
 
 ```bash
@@ -285,7 +302,7 @@ Release builds currently leave minification disabled:
 ./gradlew connectedAndroidTest
 ```
 
-The repository currently includes the default example unit and instrumented tests.
+`./gradlew test` runs ViewModel and repository tests with fakes, plus a Robolectric Compose navigation test that opens the main destinations.
 
 </details>
 
@@ -296,19 +313,20 @@ The repository currently includes the default example unit and instrumented test
 | Android SDK path (`sdk.dir`) | `local.properties` | No |
 | Firebase config (`google-services.json`) | `app/google-services.json` | No |
 | Firebase template | `app/google-services.json.example` | Yes, placeholders only |
+| Firestore rules | `firestore.rules` | Yes |
 | Signing keystore (`*.jks`, `*.keystore`) | local machine | No |
 | Keystore passwords | `keystore.properties` / `local.properties` | No |
 
-`.gitignore` covers `local.properties`, `google-services.json`, Gradle and module build outputs, and keystores.
+`.gitignore` covers `local.properties`, `google-services.json`, Gradle and module build outputs, IDE files, logs, and keystores.
 
 ## Roadmap
 
-- [ ] Register the remaining feature screens on the `MainActivity` navigation graph.
-- [ ] Persist appointments, medications, and profile data instead of sample in-memory lists.
-- [ ] Complete Google Sign-In with Firebase Auth.
-- [ ] Implement forgot-password, profile editing, and the remaining home actions (records, emergency, settings).
-- [ ] Connect billing to a real payment flow; the current M-Pesa path is simulated in the UI.
-- [ ] Add a data layer so screens are not bound directly to sample lists.
+- [x] Register the remaining feature screens on the `MainActivity` navigation graph.
+- [x] Persist appointments, medications, and profile data in Cloud Firestore.
+- [x] Complete Google Sign-In with Firebase Auth.
+- [x] Implement forgot-password, profile editing, and the remaining home actions (records, emergency, profile).
+- [x] Keep billing clearly marked as a demo that never charges money.
+- [x] Add a data layer so screens are not bound directly to sample lists.
 - [ ] Capture the home dashboard and remaining feature screens under `docs/screenshots/`.
 
 ## License
