@@ -16,14 +16,16 @@ object NotificationHelper {
 
     fun createChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val appContext = context.applicationContext ?: context
         val channel = NotificationChannel(
             CHANNEL_ID,
-            context.getString(R.string.medication_channel_name),
+            appContext.getString(R.string.medication_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = context.getString(R.string.medication_channel_description)
+            description = appContext.getString(R.string.medication_channel_description)
+            lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
         }
-        val manager = context.getSystemService(NotificationManager::class.java)
+        val manager = appContext.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(channel)
     }
 
@@ -33,26 +35,29 @@ object NotificationHelper {
         medicine: String,
         dosage: String
     ) {
-        createChannel(context)
-        val launch = Intent(context, MainActivity::class.java).apply {
+        val appContext = context.applicationContext ?: context
+        createChannel(appContext)
+        val launch = Intent(appContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
         val pending = PendingIntent.getActivity(
-            context,
+            appContext,
             notificationId,
             launch,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("Time for $medicine")
             .setContentText(if (dosage.isBlank()) "Take your scheduled medicine." else "Dose: $dosage")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setAutoCancel(true)
             .setContentIntent(pending)
             .build()
         try {
-            NotificationManagerCompat.from(context).notify(notificationId, notification)
+            NotificationManagerCompat.from(appContext).notify(notificationId, notification)
         } catch (_: SecurityException) {
             // POST_NOTIFICATIONS may not be granted yet.
         }
