@@ -8,17 +8,34 @@ import com.paulosa.medcare.data.model.ReminderSpec
 class MedicationAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != MedicationAlarmScheduler.ACTION_FIRE) return
-        val id = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_ID).orEmpty()
-        val name = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_NAME).orEmpty()
-        val dosage = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_DOSAGE).orEmpty()
-        val time = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_TIME).orEmpty()
-        val spec = ReminderSpec(id, name, dosage, time)
+        val appContext = context.applicationContext ?: context
+        val spec = reminderFromIntent(intent) ?: reminderFromStore(appContext, intent) ?: return
         NotificationHelper.showMedicationReminder(
-            context = context,
+            context = appContext,
             notificationId = MedicationAlarmScheduler.requestCode(spec),
-            medicine = name.ifBlank { "your medicine" },
-            dosage = dosage
+            medicine = spec.name.ifBlank { "your medicine" },
+            dosage = spec.dosage
         )
-        MedicationAlarmScheduler(context).schedule(spec)
+        MedicationAlarmScheduler(appContext).schedule(spec)
+    }
+
+    private fun reminderFromIntent(intent: Intent): ReminderSpec? {
+        val id = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_ID).orEmpty()
+        val time = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_TIME).orEmpty()
+        if (id.isBlank() || time.isBlank()) return null
+        return ReminderSpec(
+            medicationId = id,
+            name = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_NAME).orEmpty(),
+            dosage = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_DOSAGE).orEmpty(),
+            time = time
+        )
+    }
+
+    private fun reminderFromStore(context: Context, intent: Intent): ReminderSpec? {
+        val id = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_ID).orEmpty()
+        val time = intent.getStringExtra(MedicationAlarmScheduler.EXTRA_TIME).orEmpty()
+        return ReminderStore(context).load().firstOrNull { spec ->
+            (id.isBlank() || spec.medicationId == id) && (time.isBlank() || spec.time == time)
+        }
     }
 }

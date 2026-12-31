@@ -13,7 +13,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val container = (application as MedCareApplication).container
+        val app = application as MedCareApplication
+        app.initializeAfterUnlock()
+        val container = app.container
         setContent {
             MedCareTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {

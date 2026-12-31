@@ -73,7 +73,7 @@ After sign-in, the home dashboard and the other feature screens are registered o
     </td>
     <td align="center">
       <strong>Medications</strong><br />
-      Saved medicines, mark-as-taken, and local reminder notifications, including after reboot.
+      Saved medicines, mark-as-taken, and local reminder notifications, including after reboot and before first unlock.
     </td>
   </tr>
   <tr>
@@ -139,7 +139,7 @@ Google Sign-In uses Android Credential Manager and Firebase Auth. It needs Googl
 
 ## Architecture
 
-MedCare is a single-module Android app (`:app`). Compose screens observe ViewModels. ViewModels call repository interfaces. Firebase implementations talk to Auth and Firestore. Medication reminders are scheduled locally and restored after reboot.
+MedCare is a single-module Android app (`:app`). Compose screens observe ViewModels. ViewModels call repository interfaces. Firebase implementations talk to Auth and Firestore. Medication reminders are scheduled locally and restored after reboot, including Direct Boot before the user first unlocks the phone.
 
 ```mermaid
 flowchart TD
@@ -288,6 +288,10 @@ From the command line:
 The debug APK is written to `app/build/outputs/apk/debug/`.
 
 On Android 13 and newer, allow notifications when MedCare asks, otherwise medication reminders cannot appear.
+
+### Medication reminders
+
+MedCare schedules a local alarm for each enabled medication time and restores those alarms after reboot. `BootReceiver` and `MedicationAlarmReceiver` are Direct Boot aware, so reminders can be rescheduled and shown even before the user first unlocks the phone. The reminder cache lives in device-protected storage and keeps only the medication id, name, dose, and time needed to fire a notification. Firestore and credential-encrypted storage are used after unlock.
 
 Release builds currently leave minification disabled:
 

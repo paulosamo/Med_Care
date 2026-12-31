@@ -11,9 +11,10 @@ import com.paulosa.medcare.data.repository.ReminderScheduler
 import java.util.Calendar
 
 class MedicationAlarmScheduler(
-    private val context: Context,
+    context: Context,
     private val store: ReminderStore = ReminderStore(context)
 ) : ReminderScheduler {
+    private val context = context.applicationContext ?: context
 
     override fun sync(medications: List<Medication>) {
         cancelAll()
