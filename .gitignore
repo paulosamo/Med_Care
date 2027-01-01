@@ -85,5 +85,11 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 
+# Firestore rules tests
+firestore-tests/node_modules/
+.firebase/
+firestore-debug.log
+ui-debug.log
+
 # Android Studio project files
 .idea/

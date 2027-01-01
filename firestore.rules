@@ -9,6 +9,115 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == userId;
     }
 
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isNonEmptyString(value) {
+      return value is string && value.size() > 0;
+    }
+
+    function isStringList(value) {
+      return value is list && value.size() <= 366;
+    }
+
+    // Profile documents store uid, which must stay equal to the path user id.
+    function validProfile(userId) {
+      return incoming().keys().hasAll([
+          'uid', 'fullName', 'email', 'phone', 'age',
+          'bloodGroup', 'emergencyContact', 'allergies', 'conditions'
+        ])
+        && incoming().keys().hasOnly([
+          'uid', 'fullName', 'email', 'phone', 'age',
+          'bloodGroup', 'emergencyContact', 'allergies', 'conditions'
+        ])
+        && incoming().uid is string
+        && incoming().uid == userId
+        && incoming().fullName is string
+        && incoming().email is string
+        && incoming().phone is string
+        && incoming().age is string
+        && incoming().bloodGroup is string
+        && incoming().emergencyContact is string
+        && incoming().allergies is string
+        && incoming().conditions is string;
+    }
+
+    function validAppointment(appointmentId) {
+      return incoming().keys().hasAll([
+          'id', 'doctorId', 'doctorName', 'specialty', 'hospital',
+          'date', 'time', 'reason', 'status', 'createdAt'
+        ])
+        && incoming().keys().hasOnly([
+          'id', 'doctorId', 'doctorName', 'specialty', 'hospital',
+          'date', 'time', 'reason', 'status', 'createdAt'
+        ])
+        && incoming().id is string
+        && incoming().id == appointmentId
+        && isNonEmptyString(incoming().doctorId)
+        && incoming().doctorName is string
+        && incoming().specialty is string
+        && incoming().hospital is string
+        && isNonEmptyString(incoming().date)
+        && isNonEmptyString(incoming().time)
+        && incoming().reason is string
+        && incoming().status in ['upcoming', 'cancelled', 'completed']
+        && incoming().createdAt is int;
+    }
+
+    function validRecord(recordId) {
+      return incoming().keys().hasAll([
+          'id', 'title', 'type', 'date', 'details', 'doctorName'
+        ])
+        && incoming().keys().hasOnly([
+          'id', 'title', 'type', 'date', 'details', 'doctorName'
+        ])
+        && incoming().id is string
+        && incoming().id == recordId
+        && isNonEmptyString(incoming().title)
+        && incoming().type is string
+        && isNonEmptyString(incoming().date)
+        && incoming().details is string
+        && incoming().doctorName is string;
+    }
+
+    function validMedication(medicationId) {
+      return incoming().keys().hasAll([
+          'id', 'name', 'dosage', 'frequency', 'times',
+          'remainingDays', 'notes', 'reminderEnabled', 'takenDates'
+        ])
+        && incoming().keys().hasOnly([
+          'id', 'name', 'dosage', 'frequency', 'times',
+          'remainingDays', 'notes', 'reminderEnabled', 'takenDates'
+        ])
+        && incoming().id is string
+        && incoming().id == medicationId
+        && isNonEmptyString(incoming().name)
+        && isNonEmptyString(incoming().dosage)
+        && incoming().frequency is string
+        && isStringList(incoming().times)
+        && incoming().remainingDays is int
+        && incoming().notes is string
+        && incoming().reminderEnabled is bool
+        && isStringList(incoming().takenDates);
+    }
+
+    function validBill(billId) {
+      return incoming().keys().hasAll([
+          'id', 'title', 'amountKes', 'status', 'createdAt', 'demo'
+        ])
+        && incoming().keys().hasOnly([
+          'id', 'title', 'amountKes', 'status', 'createdAt', 'demo'
+        ])
+        && incoming().id is string
+        && incoming().id == billId
+        && isNonEmptyString(incoming().title)
+        && incoming().amountKes is int
+        && incoming().status in ['unpaid', 'demo_paid']
+        && incoming().createdAt is int
+        && incoming().demo is bool;
+    }
+
     // Doctor directory is readable by signed-in users. Writes are admin-only
     // (Firebase console or Admin SDK). The app falls back to bundled JSON.
     match /doctors/{doctorId} {
@@ -17,23 +126,34 @@ service cloud.firestore {
     }
 
     // Each user can read and write only their own profile and nested data.
+    // Nested appointment, record, medication, and bill documents have no owner
+    // field in the Android models; ownership is the users/{userId} path.
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
+      allow read, delete: if isOwner(userId);
+      allow create: if isOwner(userId) && validProfile(userId);
+      allow update: if isOwner(userId)
+        && validProfile(userId)
+        && resource.data.keys().hasAll(['uid'])
+        && incoming().uid == resource.data.uid;
 
       match /appointments/{appointmentId} {
-        allow read, write: if isOwner(userId);
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validAppointment(appointmentId);
       }
 
       match /records/{recordId} {
-        allow read, write: if isOwner(userId);
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validRecord(recordId);
       }
 
       match /medications/{medicationId} {
-        allow read, write: if isOwner(userId);
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validMedication(medicationId);
       }
 
       match /bills/{billId} {
-        allow read, write: if isOwner(userId);
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validBill(billId);
       }
     }
   }
