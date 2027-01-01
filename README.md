@@ -180,6 +180,8 @@ MedCare/
 │   ├── social-preview.png
 │   └── screenshots/
 ├── firestore.rules
+├── firestore-tests/           # Security rules tests against the Firestore emulator
+├── firebase.json
 ├── gradle/libs.versions.toml
 └── README.md
 ```
@@ -251,7 +253,7 @@ The Google Services plugin runs when `app/google-services.json` is present. That
    ```
    In Firebase: Project settings → Your apps → `com.paulosa.medcare` → Add fingerprint. Download `google-services.json` again so it includes the OAuth client.
 7. Create a **Cloud Firestore** database.
-8. Publish the rules from [`firestore.rules`](firestore.rules). A signed-in user can read and write only `users/{theirUid}` and its subcollections. The `doctors` collection is readable by signed-in users and is not writable from the app.
+8. Publish the rules from [`firestore.rules`](firestore.rules). A signed-in user can read and write only `users/{theirUid}` and its subcollections. Writes must include the fields the app stores, with the expected types. The profile `uid` must match the signed-in user and cannot be changed later. Nested appointment, record, medication, and bill documents are owned through the `users/{uid}` path. The `doctors` collection is readable by signed-in users and is not writable from the app.
 9. Download `google-services.json` and place it at `app/google-services.json`.
 10. Optional: add documents to the `doctors` collection. If that collection is empty or unreachable, the app uses `app/src/main/assets/doctors.json`.
 
@@ -308,6 +310,20 @@ Release builds currently leave minification disabled:
 
 `./gradlew test` runs ViewModel and repository tests with fakes, plus a Robolectric Compose navigation test that opens the main destinations.
 
+### Firestore security rules tests
+
+The rules in [`firestore.rules`](firestore.rules) are covered by emulator tests in [`firestore-tests/`](firestore-tests/). They check that an owner can read and write their own data, that a second signed-in account cannot, that signed-out users cannot read or write, that documents missing required fields are rejected, that the profile `uid` cannot be reassigned, and that the doctor directory is readable when signed in and never writable from the app.
+
+You need Node.js 20+, a JDK, and network access the first time the Firebase emulator downloads.
+
+```bash
+cd firestore-tests
+npm install
+npm run test:rules
+```
+
+`npm run test:rules` starts the Firestore emulator with the local rules file, runs the Vitest suite, then shuts the emulator down. These tests use the demo project id `demo-medcare` and do not need `google-services.json` or a live Firebase project.
+
 </details>
 
 ## Configuration and secrets
@@ -318,6 +334,7 @@ Release builds currently leave minification disabled:
 | Firebase config (`google-services.json`) | `app/google-services.json` | No |
 | Firebase template | `app/google-services.json.example` | Yes, placeholders only |
 | Firestore rules | `firestore.rules` | Yes |
+| Firestore rules tests | `firestore-tests/` | Yes |
 | Signing keystore (`*.jks`, `*.keystore`) | local machine | No |
 | Keystore passwords | `keystore.properties` / `local.properties` | No |
 
